@@ -4,13 +4,11 @@
  * [1.1\. 本チュートリアルで開発するもの](#section1_1)
  * [1.2\. Device Connectとの連携](#section1_2)
 * [2\. 開発環境の構築](#section2)
- * [2.1\. Eclipseのダウンロード](#section2_1)
-    * [2.1.1\. dConnectDevicePluginSDKのインポート](#section2_1_1)
-    * [2.1.2\. dConnectSDKAndroidのインポート](#section2_1_2)
+ * [2.1\. Android Studioのダウンロード](#section2_1)
 * [3\. デバイスプラグインの作成](#section3)
  * [3.1\. Androidプロジェクトの作成](#section3_1)
- * [3.2\. パッケージの作成](#section3_2)
- * [3.3\. dConnectDevicePluginSDKライブラリプロジェクトの追加](#section3_3)
+ * [3.2\. dConnectDevicePluginSDKとdConnectSDKForAndroidの追加](#section3_2)
+ * [3.3\. Edit Configurationsを設定する](#section3_3)
  * [3.4\. DConnectMessageServiceProviderの実装](#section3_4)
  * [3.5\. deviceplugin.xmlのフォーマット](#section3_5)
  * [3.6\. DConnectMessageServiceの実装](#section3_6)
@@ -20,7 +18,7 @@
  * [3.10\. プロファイルの追加](#section3_10)
  * [3.11\. 設定画面の作成](#section3_11)
  * [3.12\. Fragmentの作成](#section3_12)
- * [3.13\. 設定画面の動作確認](#section3_13)
+ * [3.13\. インポート文の選択](#section3_13)
 * [4\. デバイスプラグインの動作確認](#section4)
  * [4.1\. デバッグ画面の表示](#section4_1)
  * [4.1\. デバイスの検索](#section4_2)
@@ -49,8 +47,7 @@ Device Connectシステムは、マルチOS、マルチプラットフォーム�
 
 - ServiceDiscoveryProfile
 - SystemProfile
-
-を用いた簡単なデバイスプラグインのサンプルを作成します。
+- を用いた簡単なデバイスプラグインのサンプルを作成します。
 
 2つのプロファイルを組み込んだサンプルに必要なソースコードは、以下により構成されます。
 
@@ -78,61 +75,19 @@ Android版のデバイスプラグインとDevice Connect Managerとは、Intent
 ## <a name="section2">2. 開発環境の構築
 Device Connectを使用するために必要な手順について説明します。
 
-### <a name="section2_1">2.1 Eclipseのダウンロード
-このマニュアルでは、Eclipseを使用します。
-<a href="https://sites.google.com/a/gclue.jp/android-docs-2009/kaihatsu-kankyou-no-kouchiku">こちら</a>のページなどを参考に、環境を整えてください。<br>
-
-
-
-#### <a name="section2_1_1">2.1.1 dConnectDevicePluginSDKのインポート
-Eclipseのimport機能で、プロジェクト「dConnectDevicePluginSDK」をインポートします。
-Androidの下にあるExisting Projects into Workspaceを選択します。
-
-<a href="DevicePluginManual/image4.png" target="_blank">
-<img src="DevicePluginManual/image4.png" border="0"
- width="266" alt="" /></a>
-
-Browse...ボタンを押下して、dConnectDevicePluginSDKを選択すると、Project to importにdConnectDevicePluginSDKが表示されるので、チェックボックスにチェックをしてFinishボタンを押下します。
-
-<a href="DevicePluginManual/image5.png" target="_blank">
-<img src="DevicePluginManual/image5.png" border="0"
- width="266" alt="" /></a>
-
-これで、dConnectDevicePluginSDKがEclipseのプロジェクトとしてインポートされます。
-正常にインポートされた場合に以下のようなAndroidライブラリプロジェクトがPackage Explorerに追加されます。
-
-<a href="DevicePluginManual/image6.png" target="_blank">
-<img src="DevicePluginManual/image6.png" border="0"
- width="219" alt="" /></a>
-
-この方法にてエラーが発生してプロジェクトがインポートできない場合は、Import画面において、Generalの下にあるExisting Projects into Workspaceでインポート処理を行います*1。
-
-*1: Device Connectのプロジェクト群の内には純Java実装であるような、Androidプロジェクト以外の通常Eclipseプロジェクトも含まれる可能性があります。
-
-#### <a name="section2_1_2">2.1.2 dConnectSDKAndroidのインポート
-dConnectDevicePluginSDKでは、Device ConnectのUIアプリを簡単に作成するためのSDKを使用している。そのライブラリのインポートを行います。
-
-<a href="DevicePluginManual/image7.png" target="_blank">
-<img src="DevicePluginManual/image7.png" border="0"
- width="276" alt="" /></a>
-
-dConnectDevicePluginSDKのPropertiesを開き、以下の図のようにインポートしたdConnectSDKAndroidを設定します。
-
-<a href="DevicePluginManual/image8.png" target="_blank">
-<img src="DevicePluginManual/image8.png" border="0"
- width="276" alt="" /></a>
-
-ここまでの作業を終えると、プロジェクトのエラーが消える。それでもエラーが出る場合は、ライブラリのリンクをチェックするか、プロジェクトをリフレッシュ後にクリーンを行ってください。
-
-<a href="DevicePluginManual/image9.png" target="_blank">
-<img src="DevicePluginManual/image9.png" border="0"
- width="339" alt="" /></a>
+### <a name="section2_1">2.1 Android Studioのダウンロード
+このマニュアルでは、Android Studioを使用します。
+<a href="http://developer.android.com/sdk/index.html">こちら</a>のからダウンロードを行ってください。<br>
 
 ## <a name="section3">3. デバイスプラグインの作成
 ### <a name="section3_1">3.1 Androidプロジェクトの作成
-Androidプロジェクトの作成方法は、通常のAndroidプロジェクトの作成方法と同じEclipseのAndroid Project Wizardで作成します。
+*AndroidStudio*の[Start a new Android Studio project]を選択します。
 
-ここでは、サンプルとして以下のプロジェクトを作成します。
+<a href="DevicePluginManual/image45.png" target="_blank">
+<img src="DevicePluginManual/image45.png" border="0"
+ width="406" alt="" /></a>
+
+Application Name, Project Name, Package Nameを入力します。
 
 |項目|設定値|
 |:---|:---|
@@ -141,65 +96,113 @@ Androidプロジェクトの作成方法は、通常のAndroidプロジェクト
 |Package Name|com.mycompany.deviceplugin|
 |Minimum Required SDK|Android 4.2|
 
-<a href="DevicePluginManual/image10.png" target="_blank">
-<img src="DevicePluginManual/image10.png" border="0"
- width="308" alt="" /></a>
+[Package name]を編集する場合は、以下の[Edit]を選択することで編集できるようになります。<br>
 
-Android Application Wizardに従ってプロジェクトを作成すると、以下のようにPackage Explorer にプロジェクトが追加されます。<br>
-<a href="DevicePluginManual/image11.png" target="_blank">
-<img src="DevicePluginManual/image11.png" border="0"
- width="713" alt="" /></a>
+<a href="DevicePluginManual/image46.png" target="_blank">
+<img src="DevicePluginManual/image46.png" border="0"
+ width="543" alt="" /></a>
 
-### <a name="section3_2">3.2 パッケージの作成
-※既にパッケージが作成されている場合は、次章へ進んでください。
+<a href="DevicePluginManual/image47.png" target="_blank">
+<img src="DevicePluginManual/image47.png" border="0"
+ width="543" alt="" /></a><br>
 
-プロジェクトを作成するときに、Activityを作成しなかった場合は、srcディレクトリに何もファイルが存在しない状態になっています。その場合、最初に指定したパッケージを作成する必要があります。
-作成するときは、srcが選択された状態で右クリックからNew＞パッケージを選びます。
+今回は、Activityがメインではないので、[Add No Activity]を選択してください。<br>
 
-<a href="DevicePluginManual/image12.png" target="_blank">
-<img src="DevicePluginManual/image12.png" border="0"
- width="320" alt="" /></a>
+<a href="DevicePluginManual/image48.png" target="_blank">
+<img src="DevicePluginManual/image48.png" border="0"
+ width="543" alt="" /></a><br>
 
-<a href="DevicePluginManual/image13.png" target="_blank">
-<img src="DevicePluginManual/image13.png" border="0"
- width="320" alt="" /></a>
+ここまでCreate New Projectに従ってプロジェクトを作成するとプロジェクトが作成されます。
 
 
-ここまでの作業が完了すると、以下のように空のパッケージが出来上がります。この中にソースコードを入れていく事になります。
+### <a name="section3_2">3.2 dConnectDevicePluginSDKとdConnectSDKForAndroidの追加
 
-<a href="DevicePluginManual/image14.png" target="_blank">
-<img src="DevicePluginManual/image14.png" border="0"
- width="335" alt="" /></a>
+AndroidStudioのGradle Scriptの欄から「build.gradle」を開き以下のような内容に変更します。
 
-### <a name="section3_3">3.3 dConnectDevicePluginSDKライブラリプロジェクトの追加
-デバイスプラグインを作成するには、dConnectDevicePluginのライブラリプロジェクトを追加する必要があります。
-Package Explorerで、DevicePluginTestAppのプロパティを開き、左の項目からAndroidを選択し、右下の参照ライブラリ一覧の脇にあるAddボタンを押下してdConnectDevicePluginを追加します。
+ build.gradle
 
-<a href="DevicePluginManual/image15.png" target="_blank">
-<img src="DevicePluginManual/image15.png" border="0"
- width="310" alt="" /></a>
+ ```gradle
+ apply plugin: 'com.android.application'
 
-プロジェクトによっては、android-support-v4.jarで警告が発生する場合があります。その際には、android-support-v4.jarを削除してください*2。
+android {
+    compileSdkVersion 21
+    buildToolsVersion "21.1.1"
 
-*2: オフィシャルAndroid SDKによって提供されるSupport Libraryは随時アップデートされるため、様々なバージョンが存在します。Device Connectのプロジェクト群の内にバージョンの異なるSupport Libraryが共存してしまう際は、バージョン競合によってプロジェクトのビルドが失敗するので、いずれか1つのバージョンのSupport Libraryのみ残す様に、参照ライブラリを含めプロジェクトで使われるSupport Libraryを整理する必要あります。
+    defaultConfig {
+        applicationId "com.example.androidappsample"
+        minSdkVersion 17
+        targetSdkVersion 21
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    maven { url 'http://raw.github.com/DeviceConnect/DeviceConnect-Android/master/dConnectSDK/dConnectSDKForAndroid/repository/' }
+    maven { url 'http://raw.github.com/DeviceConnect/DeviceConnect-Android/master/dConnectDevicePlugin/dConnectDevicePluginSDK/repository' }
+}
+
+dependencies {
+    configurations {
+        all*.exclude group: 'com.android.support', module: 'support-v4'
+    }
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    compile 'com.android.support:appcompat-v7:21.0.3'
+    compile 'org.deviceconnect:dconnect-sdk-for-android:1.0.0'
+    compile 'org.deviceconnect:dconnect-device-plugin-sdk:1.0.0'
+}
+ ```
+
+ settings.gradleで追加したdconnect-sdk-for-androidをappのbuild.gradle内のdependenciesタグ内に追加する点のみ修正を加えます。
+ configurationタグによって、support-v4ライブラリの重複を防ぐための処理を追加しています。<br>
+ GradleScriptを編集すると、Gradleをビルドするかどうかを尋ねられるので、「Sync Now」でGradleをビルドします。
+
+
+GradleScriptのビルドに成功するとdconnect-device-plugin-sdkとdconnect-sdk-for-androidがインポートされます。
+
+
+<a href="DevicePluginManual/image54.png" target="_blank">
+<img src="DevicePluginManual/image54.png" border="0"
+ width="744" alt="" /></a>
+
+### <a name="section3_3">3.3 Edit Configurationsを設定する
+今回作成するAndroidアプリは、Activityが必要ないタイプのため、Edit ConfigurationでActivityが起動しないように設定する必要がある。
+以下の[app]を選択し、[Edit Configurations...]を選択する。<br>
+
+<a href="DevicePluginManual/image55.png" target="_blank">
+<img src="DevicePluginManual/image55.png" border="0"
+ width="257" alt="" /></a><br>
+
+[app]を選択し、[Do not launch Activity]を選択します。
+その状態でOKを押せば完了です。<br>
+
+<a href="DevicePluginManual/image56.png" target="_blank">
+<img src="DevicePluginManual/image56.png" border="0"
+ width="537" alt="" /></a>
+
 
 ### <a name="section3_4">3.4 DConnectMessageServiceProviderの実装
 DConnectMessageServiceProviderは、Device Connect Managerからの通知を受け付けるための機能になります。
 
 <a href="DevicePluginManual/image16.png" target="_blank">
 <img src="DevicePluginManual/image16.png" border="0"
- width="481" alt="" /></a>
+ width="360" alt="" /></a>
 
-今回、MainActivityは使用しないため、MainActivity.javaおよび、AndroidManifest.xml内のActivityタグを削除してください。
-パッケージを選択し(com.mycompany.deviceplugin)、ショートカットメニューで、[New]-[Class]を選択します。
+パッケージを選択し(com.mycompany.deviceplugin)、ショートカットメニューで、[New]-[Java Class]を選択します。
 
-<a href="DevicePluginManual/image17.png" target="_blank">
-<img src="DevicePluginManual/image17.png" border="0"
- width="420" alt="" /></a>
+<a href="DevicePluginManual/image57.png" target="_blank">
+<img src="DevicePluginManual/image57.png" border="0"
+ width="721" alt="" /></a>
 
-<a href="DevicePluginManual/image18.png" target="_blank">
-<img src="DevicePluginManual/image18.png" border="0"
- width="272" alt="" /></a>
+<a href="DevicePluginManual/image58.png" target="_blank">
+<img src="DevicePluginManual/image58.png" border="0"
+ width="353" alt="" /></a>
 
 DConnectMessageServiceProviderでは、以下のメソッドを実装する必要があります。
 
@@ -232,22 +235,15 @@ public class ExampleDeviceServiceProvider<T extends Service> extends DConnectMes
 AndroidManifest.xml
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.mycompany.deviceplugin"
-    android:versionCode="1"
-    android:versionName="1.0" >
-
-    <uses-sdk
-        android:minSdkVersion="14"
-        android:targetSdkVersion="19" />
+    package="com.mycompany.deviceplugin">
 
     <application
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/AppTheme" >
-        
+
         <!-- Device Connect Example Device Plugin Provider. -->
         <receiver android:name=".ExampleDeviceServiceProvider" >
             <meta-data
@@ -261,17 +257,26 @@ AndroidManifest.xml
                 <action android:name="org.deviceconnect.action.DELETE" />
             </intent-filter>
         </receiver>
-        <!-- LocalOAuth -->
+        <!-- 再起動用のServcie. -->
+        <service
+            android:name="org.deviceconnect.android.message.DConnectLaunchService"
+            android:exported="true" >
+            <meta-data
+                android:name="org.deviceconnect.android.deviceplugin"
+                android:value="enable" />
+        </service>
+
+        <!-- Local OAuth -->
         <activity
             android:name="org.deviceconnect.android.localoauth.activity.ConfirmAuthActivity"
-            android:theme="@style/AppTheme.Translucent" >
+            android:excludeFromRecents="true" >
         </activity>
+        <activity android:name="org.deviceconnect.android.localoauth.activity.AccessTokenListActivity" >
+        </activity>
+
         <service
             android:name="org.deviceconnect.android.localoauth.LocalOAuth2Service"
             android:exported="false" >
-            <intent-filter>
-                <action android:name="org.deviceconnect.android.localoauth.LocalOAuth2Service" />
-            </intent-filter>
         </service>
     </application>
 
@@ -288,10 +293,30 @@ AndroidManifest.xml
 - org.deviceconnect.action.DELETE
 
 サービスを動作させるためのdeviceplugin.xmlをres/xml以下に作成してください。
+そのために、まずはresにxmlディレクトリを作成します。<br>
 
-<a href="DevicePluginManual/image19.png" target="_blank">
-<img src="DevicePluginManual/image19.png" border="0"
- width="118" alt="" /></a>
+<a href="DevicePluginManual/image60.png" target="_blank">
+<img src="DevicePluginManual/image60.png" border="0"
+ width="593" alt="" /></a>
+ <br><br>
+
+<a href="DevicePluginManual/image62.png" target="_blank">
+<img src="DevicePluginManual/image62.png" border="0"
+ width="481" alt="" /></a><br>
+
+ 次に、deviceplugin.xmlを作成します。<br>
+
+<a href="DevicePluginManual/image63.png" target="_blank">
+<img src="DevicePluginManual/image63.png" border="0"
+ width="545" alt="" /></a><br>
+<a href="DevicePluginManual/image64.png" target="_blank">
+<img src="DevicePluginManual/image64.png" border="0"
+ width="478" alt="" /></a><br>
+ <a href="DevicePluginManual/image66.png" target="_blank">
+<img src="DevicePluginManual/image66.png" border="0"
+ width="338" alt="" /></a><br>
+
+deviceplugin.xmlを開き、以下の記述を追加してください。
 
 deviceplugin.xml
 
@@ -358,14 +383,14 @@ DConnectMessageServiceは、Device Connect Managerから送られてきたDConne
 
 新規でjavaのクラスを作成します。
 
-<a href="DevicePluginManual/image21.png" target="_blank">
-<img src="DevicePluginManual/image21.png" border="0"
- width="387" alt="" /></a>
+<a href="DevicePluginManual/image68.png" target="_blank">
+<img src="DevicePluginManual/image68.png" border="0"
+ width="679" alt="" /></a>
 
 
-<a href="DevicePluginManual/image22.png" target="_blank">
-<img src="DevicePluginManual/image22.png" border="0"
- width="273" alt="" /></a>
+<a href="DevicePluginManual/image67.png" target="_blank">
+<img src="DevicePluginManual/image67.png" border="0"
+ width="353" alt="" /></a>
 
 このクラスを実装することでデバイスプラグインを動作させる事が出来ます。
 
@@ -505,13 +530,9 @@ DConnectで定義してあるプロファイルは、DConnectProfileを継承し
 Service Discovery プロファイルは、Device Connect Managerにデバイスの有無を通知するためのプロファイルになります。
 このプロファイルが実装されていないデバイスプラグインは動作しません。
 
-<a href="DevicePluginManual/image24.png" target="_blank">
-<img src="DevicePluginManual/image24.png" border="0"
- width="271" alt="" /></a>
-
-<a href="DevicePluginManual/image25.png" target="_blank">
-<img src="DevicePluginManual/image25.png" border="0"
- width="209" alt="" /></a>
+<a href="DevicePluginManual/image69.png" target="_blank">
+<img src="DevicePluginManual/image69.png" border="0"
+ width="353" alt="" /></a>
 
 このプロファイルは、ServiceDiscoveryProfileクラスを継承して以下のようなクラスを実装します。
 
@@ -530,7 +551,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Service Discovery プロファイルの実装クラス. 
+ * Service Discovery プロファイルの実装クラス.
  * @author docomo
  */
 public class ExampleServiceDiscoveryProfile extends ServiceDiscoveryProfile {
@@ -569,13 +590,9 @@ public class ExampleServiceDiscoveryProfile extends ServiceDiscoveryProfile {
 ### <a name="section3_9">3.9 Systemプロファイルの実装
 System Profileでは、サポートしているプロファイルの一覧などをDevice Connect Managerに返却します。
 
-<a href="DevicePluginManual/image26.png" target="_blank">
-<img src="DevicePluginManual/image26.png" border="0"
- width="272" alt="" /></a>
-
-<a href="DevicePluginManual/image27.png" target="_blank">
-<img src="DevicePluginManual/image27.png" border="0"
- width="209" alt="" /></a>
+<a href="DevicePluginManual/image70.png" target="_blank">
+<img src="DevicePluginManual/image70.png" border="0"
+ width="353" alt="" /></a>
 
 サポートしているプロファイルは、次の章のaddProfile操作を行う場所で追加したProfileの名前を自動で追加します。そのため、ExampleSystemProfileでは、addProfile()した情報を受け取るためにコンストラクタでDConnectProfileProviderを渡さなければいけません。
 そのプロファイルを返却する処理はベースクラスであるSystemProfileクラスが行うため、このクラスではコンストラクタを用意する以外、特にすることはありません。
@@ -600,7 +617,7 @@ import org.deviceconnect.android.profile.SystemProfile;
  * @author docomo
  */
 public class ExampleSystemProfile extends SystemProfile {
-    
+
     @Override
     protected Class<? extends Activity> getSettingPageActivity(Intent request, Bundle param) {
         return SettingActivity.class;
@@ -631,9 +648,6 @@ public class ExampleDeviceService extends DConnectMessageService {
     @Override
     public void onCreate() {
         super.onCreate();
-        //ここで、DConnectMessageServiceProviderにプロファイルを追加
-        addProfile(new ExampleServiceDiscoveryProfile());
-        addProfile(new ExampleSystemProfile());
     }
 
     @Override
@@ -660,14 +674,6 @@ Device Connectで対応する周辺機器は、スマートフォンと接続す
 ここでは、そのページを簡単に生成するサンプルの作成方法について説明します。
 
 「SettingActivity.java」を作成します。
-
-<a href="DevicePluginManual/image28.png" target="_blank">
-<img src="DevicePluginManual/image28.png" border="0"
- width="390" alt="" /></a>
-
-<a href="DevicePluginManual/image29.png" target="_blank">
-<img src="DevicePluginManual/image29.png" border="0"
- width="267" alt="" /></a>
 
 作成するクラスで、DConnectSettingPageFragmentActivityというクラスを継承し、実装しなければいけないメソッドを実装します。
 そのメソッドの中に、以下のような記述をしてください。
@@ -772,11 +778,8 @@ AndroidManifest.xml
         </service>
         <activity
             android:name=".SettingActivity"
-            android:label="@string/app_name" >
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+            android:theme="@android:style/Theme.DeviceDefault.Light.DarkActionBar" >
+
         </activity>
     </application>
 
@@ -786,17 +789,34 @@ AndroidManifest.xml
 ### <a name="section3_12">3.12 Fragmentの作成
 次に、説明画面として表示するFragmentであるMyFragmentを作成します。
 
-<a href="DevicePluginManual/image30.png" target="_blank">
-<img src="DevicePluginManual/image30.png" border="0"
- width="330" alt="" /></a>
 
-<a href="DevicePluginManual/image31.png" target="_blank">
-<img src="DevicePluginManual/image31.png" border="0"
- width="266" alt="" /></a>
+<a href="DevicePluginManual/image75.png" target="_blank">
+<img src="DevicePluginManual/image75.png" border="0"
+ width="353" alt="" /></a>
 
 Fragmentの作成は、通常のFragment作成と同じため、ここでは省略します。
 ここでは、単純にViewの文字列を切り替えるだけのサンプルを作成します。
 layoutファイルとして、fragment.xmlを作成します。
+まず、layoutディレクトリを作成します。
+
+<a href="DevicePluginManual/image71.png" target="_blank">
+<img src="DevicePluginManual/image71.png" border="0"
+ width=300" alt="" /></a><br>
+
+<a href="DevicePluginManual/image72.png" target="_blank">
+<img src="DevicePluginManual/image72.png" border="0"
+ width=239" alt="" /></a><br>
+
+次に、layoutディレクトリにfragment.xmlを作成します。
+
+<a href="DevicePluginManual/image73.png" target="_blank">
+<img src="DevicePluginManual/image73.png" border="0"
+ width="281" alt="" /></a><br>
+
+<a href="DevicePluginManual/image74.png" target="_blank">
+<img src="DevicePluginManual/image74.png" border="0"
+ width="413" alt="" /></a><br>
+
 
 fragment.xml
 
@@ -807,7 +827,7 @@ fragment.xml
     android:layout_height="match_parent"
     android:orientation="vertical" >
 
-<TextView 
+<TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="30sp"
@@ -815,13 +835,6 @@ fragment.xml
 </LinearLayout>
 ```
 
-<a href="DevicePluginManual/image32.png" target="_blank">
-<img src="DevicePluginManual/image32.png" border="0"
- width=387" alt="" /></a>
-
-<a href="DevicePluginManual/image33.png" target="_blank">
-<img src="DevicePluginManual/image33.png" border="0"
- width="267" alt="" /></a>
 
 MyFragment.java
 
@@ -850,13 +863,27 @@ public class MyFragment extends Fragment {
 }
 ```
 
-### <a name="section3_13">3.13 設定画面の動作確認
-ここまで作成を終えた後、このデバイスプラグインをインストールすると設定画面が表示されます。
-ページをフリックすると画面が横にスライドする事を確認できます。
 
-<a href="DevicePluginManual/image34.png" target="_blank">
-<img src="DevicePluginManual/image34.png" border="0"
- width="360" alt="" /></a>
+
+
+###  <a name="section3_13">3.13 インポート文の選択
+　Fragmentクラスなど、自動インポートする際に、同じクラス名が見つかってしまった場合は、手動でインポートを行う必要がある。
+まず、インポートするクラスにカーソルを合わる。
+そして、[option] + [Enter]を押す。<br>
+
+<a href="DevicePluginManual/image77.png" target="_blank">
+<img src="DevicePluginManual/image77.png" border="0"
+ width="439" alt="" /></a><br>
+
+すると、見つかったクラス名の一覧が表示されるので、インポートするクラス名を選択する。<br>
+
+<a href="DevicePluginManual/image78.png" target="_blank">
+<img src="DevicePluginManual/image78.png" border="0"
+ width="590" alt="" /></a><br>
+
+設定画面の起動は、/system/device/wakeupによって起動することができます。
+詳しくは、仕様書を確認してください。
+
 
 ## <a name="section4">4. デバイスプラグインの動作確認
 ### <a name="section4_1">4.1デバッグ画面の表示
@@ -867,7 +894,7 @@ DeviceConnectManagerでは、デバイスプラグインのデバッグ用のUI�
         <!-- dConnect Manager設定画面用Activity. -->
         <activity
             android:name="org.deviceconnect.android.manager.setting.SettingActivity"
-            android:label="@string/app_name">
+            android:theme="@android:style/Theme.DeviceDefault.Light.DarkActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
@@ -921,11 +948,11 @@ Responseに "id": example_service_id.************ のデータが含まれてい
 <a href="DevicePluginManual/image37_1.png" target="_blank">
 <img src="DevicePluginManual/image37_1.png" border="0"
  width="320" alt="" /></a>
- 
+
 <a href="DevicePluginManual/image37_2.png" target="_blank">
 <img src="DevicePluginManual/image37_2.png" border="0"
- width="320" alt="" /></a>
-  
+ width="320" alt="" /></a><br>
+
 接続が正常に出来なかった場合には、デバイスプラグインが正常にDevice Connect Managerに登録されていない場合もあります。
 その場合には、Device Connect Managerを再起動してください。
 
@@ -976,46 +1003,63 @@ http://localhost:4035/gotapi/{Profile名}/{Attribute名}?パラメータ<br>
 <a href="DevicePluginManual/image43_1.png" target="_blank">
 <img src="DevicePluginManual/image43_1.png" border="0"
  width="320" alt="" /></a><br>
- 
+
  認証画面が表示されますので、同意するを押してください。<br>
  これによって、UIアプリ側の認証が完了し、リクエストが投げられる状態になります。<br>
  この状態でSendボタンを押してください。<br>
- 
+
 <a href="DevicePluginManual/image43_2.png" target="_blank">
 <img src="DevicePluginManual/image43_2.png" border="0"
  width="320" alt="" /></a><br>
- 
+
  今度は、デバイスプラグインの安全性を確認する認証画面がでますので、同意するを押してください。それによって、/serviceinformationが実行されます。<br>
+
 
 <a href="DevicePluginManual/image44_1.png" target="_blank">
 <img src="DevicePluginManual/image44_1.png" border="0"
  width="320" alt="" /></a><br>
- 
+
 ここまで実装する事によって、デバイスプラグインがサポートしているProfileの一覧が以下のように表示されます。<br>
 
 <a href="DevicePluginManual/image44_2.png" target="_blank">
 <img src="DevicePluginManual/image44_2.png" border="0"
  width="320" alt="" /></a>
 
-## <a name="section5">5. APPENDIX</a>
-### <a name="section5_1">5.1 非同期の処理について</a>
-デバイスによっては、処理に時間のかかる命令が存在します。その場合は次のコーディングポリシーに従う。：プロファイルで実装するonGetReceive()でそういった命令を処理する場合には、別のスレッドで処理を行わせ最終的にレスポンスを返させる様にし、onGetReceive()ではfalseを返却して早々に処理を終えてください。
+### <a name="section4_3">4.3 設定画面の起動
+デバイスプラグインの設定画面を起動するには、/systemで取得できるid(pluginId)を/system/device/wakeup?pluginId=~により開くことができる。<br>
+
+<a href="DevicePluginManual/image79.png" target="_blank">
+<img src="DevicePluginManual/image79.png" border="0"
+ width="320" alt="" /></a><br>
+
+pluginIdというパラメータで/systemで取得したidを設定する。<br>
+  <a href="DevicePluginManual/image80.png" target="_blank">
+<img src="DevicePluginManual/image80.png" border="0"
+ width="320" alt="" /></a><br>
+
+ 以下のような画面が起動する。<br>
+ <a href="DevicePluginManual/image81.png" target="_blank">
+<img src="DevicePluginManual/image81.png" border="0"
+ width="320" alt="" /></a><br>
+
+## <a name="section5">5. APPENDIX
+### <a name="section5_1">5.1 非同期の処理について
+デバイスによっては、処理に時間のかかる命令が存在します。その場合は次のコーディングポリシーに従う：例えばプロファイルで実装するonGetReceive()でそういった命令を処理する場合には、別のスレッドで処理を行わせ最終的にレスポンスを返させる様にし、onGetReceive()ではfalseを返却して早々に処理を終えてください。
 
 例えば、デバイスの検索に時間がかかる場合には、以下のサンプルのように別スレッドとして検索を行うこともできます。
 処理が完了した後に、明示的にsendBroadcastを行い、レスポンスを返却する必要があります。
 
-ただし、Device Connect Managerも永遠にレスポンスを待つことはしません。
+ただし、Device Connect Managerも永遠にはレスポンスを待つことはしません。
 タイムアウトが存在し、その時間内に返却がない場合には、リクエストはエラーとして処理されてしまいます。
 
-30秒でタイムアウトしますので、この時間内にレスポンスを返却する必要があります。
-タイムアウト後にレスポンスを返却してもDevice Connect Managerで無視されます。
+現実装では、30秒でタイムアウトするので、この時間内にレスポンスを返却しなければなりません。
 
 ExampleServiceDiscoveryProfile.java
 
 ```java
 /** サンプルのサービスID. */
 private static final String SERVICE_ID = "example_service_id";
-    
+
 /** サンプルのデバイス名. */
 private static final String DEVICE_NAME = "Example Device";
 
@@ -1026,9 +1070,9 @@ private static final String DEVICE_NAME = "Example Device";
  * @param response レスポンス
  * @return 即座に返却する場合はtrue, 非同期に返却する場合はfalse
  */
- @Override 
+ @Override
  public boolean onGetServices(final Intent request, final Intent response) {
-   // 別スレッドからレスポンスを返却する
+
    new Thread(new Runnable() {
      @Override
      public void run() {
@@ -1044,11 +1088,10 @@ private static final String DEVICE_NAME = "Example Device";
        getContext().sendBroadcast(response);
      }
    }).start();
-   
-   // 非同期でレスポンスを返却するので、falseを返す
    return false;
 }
 ```
+
 
 ### <a name="section5_2">5.2 イベント処理について</a>
 デバイスからアプリに対してイベントを通知したい場合に、イベント処理を実装することで送信することができます。
@@ -1098,7 +1141,7 @@ public class ExampleDeviceOrientationProfile extends DeviceOrientationProfile {
     }
 
     @Override
-    protected boolean onPutOnDeviceOrientation(Intent request, Intent response, String serviceId, 
+    protected boolean onPutOnDeviceOrientation(Intent request, Intent response, String serviceId,
             String sessionKey) {
         EventError error = EventManager.INSTANCE.addEvent(request);
         if (error == EventError.NONE) {
@@ -1110,7 +1153,7 @@ public class ExampleDeviceOrientationProfile extends DeviceOrientationProfile {
     }
 
     @Override
-    protected boolean onDeleteOnDeviceOrientation(Intent request, Intent response, String serviceId, 
+    protected boolean onDeleteOnDeviceOrientation(Intent request, Intent response, String serviceId,
             String sessionKey) {
         EventError error = EventManager.INSTANCE.removeEvent(request);
         if (error == EventError.NONE) {
