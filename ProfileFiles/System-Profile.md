@@ -2,7 +2,7 @@
 ## 目次
 |API|機能概要|
 |:--|:--|
-|[System API](#sytem)|スマートフォンのシステム情報を提供するAPI Device Connect ManagerのバージョンやサポートするAPI一覧、インストールされているデバイスプラグイン一覧などのアプリケーション情報を取得する。|
+|[System API](#system_api)|スマートフォンのシステム情報を提供するAPI Device Connect ManagerのバージョンやサポートするAPI一覧、インストールされているデバイスプラグイン一覧などのアプリケーション情報を取得する。|
 |[Device System Wakeup API](#system_device_wakeup)|デバイスプラグインの機能を有効にする。デバイスプラグインによっては、設定画面が起動してデバイスとの接続を行う。|
 |[System Events Unregister API](#system_events_unregister)|指定されたセッションキーに紐づくイベントを一挙に解除する。|
 |[System Show Keyword API](#system_keyword)|Device Connect Managerに対し、ユーザーが登録したキーワードの表示要求をする。|
@@ -13,7 +13,7 @@
 ## 参考API
 なし
 
-## <a name="system">System API
+## <a name="system_api">System API
 |インターフェース名称|Version|種別|
 |:--|:--|:--|
 |System API|2.0.0|同期I/F|
@@ -101,8 +101,8 @@ Device Connect ManagerのバージョンやサポートするAPI一覧、イン�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td rowspan="4"></td>
-    <td >id</td>
+    <td rowspan="5"></td>
+    <td>id</td>
     <td>String</td>
     <td>-</td>
     <td>デバイスプラグインを識別するID。</td>
@@ -110,7 +110,7 @@ Device Connect ManagerのバージョンやサポートするAPI一覧、イン�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >name</td>
+    <td>name</td>
     <td>String</td>
     <td>-</td>
     <td>デバイスプラグイン名。</td>
@@ -118,7 +118,15 @@ Device Connect ManagerのバージョンやサポートするAPI一覧、イン�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >supports</td>
+    <td>version</td>
+    <td>String</td>
+    <td>-</td>
+    <td>デバイスプラグインのバージョン名。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
+    <td>supports</td>
     <td>String[]</td>
     <td>-</td>
     <td>デバイスプラグインのサポートするプロファイル名の配列。</td>
@@ -126,7 +134,7 @@ Device Connect ManagerのバージョンやサポートするAPI一覧、イン�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >packageName</td>
+    <td>packageName</td>
     <td>String</td>
     <td>-</td>
     <td>デバイスプラグインのAndroidアプリケーションとしてのパッケージ名。</td>
