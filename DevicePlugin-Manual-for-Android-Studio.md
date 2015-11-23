@@ -118,7 +118,7 @@ Application Name, Project Name, Package Nameを入力します。
 ### <a name="section3_2">3.2 dConnectDevicePluginSDKとdConnectSDKForAndroidの追加
 
 ```c
-wget -O dconnect-sdk-for-android-1.0.1.aar https://github.com/DeviceConnect/DeviceConnect-Android/blob/master/dConnectDevicePlugin/dConnectDevicePluginSDK/repository/org/deviceconnect/dconnect-sdk-for-android/1.0.1/dconnect-sdk-for-android-1.0.1.aar?raw=true
+wget -O dconnect-sdk-for-android-1.0.1.aar http://git.io/vBUnT
 ```
 
 AndroidStudioのGradle Scriptの欄から「build.gradle」を開き以下のような内容に変更します。
