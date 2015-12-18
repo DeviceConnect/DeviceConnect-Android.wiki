@@ -1,39 +1,38 @@
-
-
 ## 目次
 
-* [1\.   はじめに](#section1)
+* [1\. はじめに](#section1)
 * [2\. Device Connect について](#section2)
  * [2.1\. Device Connect対応のProfile](#section2_1)
  * [2.2\. Device Connectへの接続](#section2_2)
- * [2.3\. サンプルの作成](#section2_3)
- * [2.4\. MainActivityの編集](#section2_4)
-* [3\. SDKを用いたAndroidアプリケーションの開発](#section3)
- * [3.1\. AccessTokenをDevice Connectから取得](#section3_1)
-     * [3.1.1\. dConnectSDKAndroidのインポート](#section3_1_1)
-     * [3.1.2\. AccessToken取得部の実装](#section3_1_2)
- * [3.2. ServiceDiscoveryの実装](#section3_2)
- * [3.3. デバイスプラグインのRESTfulでの問い合わせ処理実装](#section3_3)
-* [4. Appendix](#section4)
- * [4.1. ライブラリの自動インポート](#section4_1)	 	
+ * [2.3\. Device Connectの準備](#section2_3)
+* [3\. サンプルアプリケーションの作成](#section3)
+ * [3.1\. プロジェクトの作成](#section3_1)
+ * [3.2\. MainActivityの編集](#section3_2)
+* [4\. SDKを用いたAndroidアプリケーションの開発](#section4)
+ * [4.1\. AccessTokenをDevice Connectから取得](#section4_1)
+     * [4.1.1\. dConnectSDKAndroidのインポート](#section4_1_1)
+     * [4.1.2\. AccessToken取得部の実装](#section4_1_2)
+ * [4.2. ServiceDiscoveryの実装](#section4_2)
+ * [4.3. デバイスプラグインのRESTfulでの問い合わせ処理実装](#section4_3)
+* [5. Appendix](#section5)
+ * [5.1. ライブラリの自動インポート](#section5_1)	 
 
 
+## <a name="section1">1. はじめに</a>
 
-## <a name="section1">1. はじめに
+本ドキュメントは、Device Connect API 1.0を用いてAndroid アプリケーションを開発する手法について解説します。Androidに関する一般的な知識と、Javaに関する一般的な知識を保持している事を提に解説していきます。<br>
+本ドキュメントでは、Android Studioを使用します。<br>
 
- 本ドキュメントは、Device Connect API 1.0を用いてAndroid アプリケーションを開発する手法について解説します。Androidに関する一般的な知識と、Javaに関する一般的な知識を保持している事を提に解説していきます。<br>
- 本ドキュメントでは、Android Studioを使用します。<br>
 Android Studioは、<a href="http://developer.android.com/sdk/index.html">こちら</a>のからダウンロードを行ってください。<br>
 
 
-
-## <a name="section2">2. Device Connect について
+## <a name="section2">2. Device Connect について</a>
 
 Device Connectでは、RESTfulで、命令やデータの送受信が可能です。各処理は、Profileという形でURIが割り振られ、そのURIをJavaやJavaScriptなどで呼び出す事で、処理を行います。
 
-### <a name="section2_1">2.1. Device Connect対応のProfile
+### <a name="section2_1">2.1. Device Connect対応のProfile</a>
 
-Device Connectで、サポートしている標準Profileを以下に示します。
+Device Connectで、使用出来るProfileを以下に示します。
 
 |Profile名|説明|
 |:---|:---|
@@ -51,26 +50,119 @@ Device Connectで、サポートしている標準Profileを以下に示しま�
 |MediaStream Recording API|メディアの録音(音声,音楽,動画)を行います。|
 |Phone API|デバイスに電話発信の命令を送ります。|
 
-### <a name="section2_2">2.2. Device Connectへの接続
+ただし、デバイスによって、使用出来るProfileは変わりますので、ご注意ください。
+
+### <a name="section2_2">2.2. Device Connectへの接続</a>
 
 Android版Device Connectでは、端末内のローカルに起動しているHTTPサーバ(DeviceConnectManager)に問い合わせを行う事で、ハードウェアの操作や、情報取得を行う事が可能です。
 
 <a href="DeviceConnectApplicationManual/image1.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image1.png" border="0"
- width="808" height="290" alt="" /></a><br>
+    <img src="DeviceConnectApplicationManual/image1.png" border="0" width="600" alt="" />
+</a>
+ 
 図1. Device Connect Managerへの問い合わせ
 
+### <a name="section2_3">2.3 Device Connectの準備</a>
 
+#### <a name="section2_3_1">2.3.1 DeviceConnect-Androidの取得</a>
 
-### <a name="section2_3">2.3 サンプルの作成 
+githubのDownload ZIPボタンを押下して、ダウンロードしてください。
+
+<a href="DeviceConnectApplicationManual/image51.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image51.png" border="0" width="160" alt="" />
+</a>
+
+もしくは、gitコマンドを用いてプロジェクトをチェックアウトしてください。
+
+```xml
+$ git clone https://github.com/DeviceConnect/DeviceConnect-Android.git
+```
+
+#### <a name="section2_3_1">2.3.1 Device Connect Managerのインストール</a>
+
+Android Studioで/DeviceConnect-Android/dConnectManager/dConnectManagerを開きます。
+
+<a href="DeviceConnectApplicationManual/image44.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image44.png" border="0" width="400" alt="" />
+</a>
+
+<a href="DeviceConnectApplicationManual/image45.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image45.png" border="0" width="200" alt="" />
+</a>
+
+appを実行することで、Device Connect Managerがインストールされます。
+
+<a href="DeviceConnectApplicationManual/image46.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image46.png" border="0" width="400" alt="" />
+</a>
+
+#### <a name="section2_3_2">2.3.2 Device Connect Managerの起動</a>
+
+Device Connect Managerのアイコンを押下して、アプリを起動します。<br>
+Device Connect Managerのスイッチを押下して、オンにします。<br>
+
+<a href="DeviceConnectApplicationManual/image47.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image47.png" border="0" width="160" alt="" />
+</a>
+
+#### <a name="section2_3_3">2.3.3 HOSTデバイスプラグインのインストール</a>
+
+Android Studioで、/DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHostを開き、ビルドを行うことでHOSTデバイスプラグインがインストールされます。
+
+<a href="DeviceConnectApplicationManual/image44.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image44.png" border="0" width="400" alt="" />
+</a>
+
+<a href="DeviceConnectApplicationManual/image48.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image48.png" border="0" width="200" alt="" />
+</a>
+
+HOSTデバイスプラグインのプロジェクトを開いてもappにxが付いていてが実行できない状態になっています。<br>
+appを押下し、[app>Edit Configurations]を押下すると実行設定ダイアログが表示されます。
+
+<a href="DeviceConnectApplicationManual/image52.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image52.png" border="0" width="200" alt="" />
+</a>
+
+実行設定ダイアログにある[Launch Options>Launch:]をNothingに設定して、applyを押下します。
+
+<a href="DeviceConnectApplicationManual/image53.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image53.png" border="0" width="200" alt="" />
+</a>
+
+これで、実行ボタンが押下できるようになりますので実行して、HOSTデバイスプラグインをインストールします。
+
+<a href="DeviceConnectApplicationManual/image46.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image46.png" border="0" width="400" alt="" />
+</a>
+
+#### <a name="section2_3_4">2.3.4 HOSTデバイスプラグインの確認</a>
+
+Device Connect Manager [デバイスプラグイン>デバイスプラグイン管理]を選択します。
+
+<a href="DeviceConnectApplicationManual/image49.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image49.png" border="0" width="160" alt="" />
+</a>
+
+リストに HOST (Device Connect Device Plug-in) が追加されていることを確認します。
+
+<a href="DeviceConnectApplicationManual/image50.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image50.png" border="0" width="160" alt="" />
+</a>
+
+以上で、Device Connectを使用するための準備が整いました。<br>
+次からサンプルの作成を説明します。
+
+## <a name="section3">3. サンプルアプリケーションの作成 </a>
+### <a name="section3_1">3.1. プロジェクトの作成</a>
 
 サンプルアプリケーションでは、Device Connect Managerに問い合わせを行い、結果のJSONを取得するサンプルを作成しながら解説をします。
 
 AndroidStudioの[Start a new Android Studio project]を選択します。
 
 <a href="DeviceConnectApplicationManual/image28.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image28.png" border="0"
- width="480" height="360" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image28.png" border="0" width="400" alt="" />
+</a>
  
 Application Name, Project Name, Package Nameを入力します。
 
@@ -82,33 +174,34 @@ Application Name, Project Name, Package Nameを入力します。
 |Minimum Required SDK|Android 4.2|
 
 <a href="DeviceConnectApplicationManual/image29.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image29.png" border="0"
- width="541" height="326" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image29.png" border="0" width="541" alt="" />
+</a>
 
 <a href="DeviceConnectApplicationManual/image30.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image30.png" border="0"
- width="541" height="326" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image30.png" border="0" width="541" alt="" />
+</a>
  
 Activityを選択します。
 
 <a href="DeviceConnectApplicationManual/image31.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image31.png" border="0"
- width="541" height="326" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image31.png" border="0" width="541" alt="" />
+</a>
 
 Activity名を入力します。
 
 <a href="DeviceConnectApplicationManual/image32.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image32.png" border="0"
- width="541" height="326" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image32.png" border="0" width="541" alt="" />
+</a>
  
 ここまでCreate New Projectに従ってプロジェクトを作成すると、以下のようにプロジェクトが追加されます。
 
 <a href="DeviceConnectApplicationManual/image34.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image34.png" border="0"
- width="267" height="257" alt="" /></a><br>
- 
+    <img src="DeviceConnectApplicationManual/image34.png" border="0" width="240" alt="" />
+</a>
 
-### <a name="section2_4">2.4. MainActivityの編集
+使用するAndroid StudioのバージョンやAndroid SDKのバージョンによっては、生成されるソースコードやxmlに違いがありますので、ご注意ください。
+
+### <a name="section3_2">3.2. MainActivityの編集</a>
 
 表示画面となる res/layout/activity_main.xmlと、MainActivity.javaを編集します。
 
@@ -149,18 +242,13 @@ import android.widget.Button;
 import android.widget.Toast;
 
 public class MainActivity extends Activity implements OnClickListener {
-
-	private Button mButton;
-	private Context mContext;
-
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_main);
-		mContext = this.getBaseContext();
 
-		mButton = (Button) findViewById(R.id.button);
-		mButton.setOnClickListener(this);
+		Button button = (Button) findViewById(R.id.button);
+		button.setOnClickListener(this);
 	}
 
 	@Override
@@ -169,18 +257,15 @@ public class MainActivity extends Activity implements OnClickListener {
 			@Override
 			public void run() {
 				try {
-					String url = "http://localhost:4035/gotapi/system";
-					HttpGet mMethod = new HttpGet(url);
-					DefaultHttpClient mClient = new DefaultHttpClient();
-					HttpResponse response = mClient.execute(mMethod);
-
-					String mResult = EntityUtils.toString(response.getEntity(),
-							"UTF-8");
-
+					String url = "http://localhost:4035/gotapi/availability";
+					HttpGet request = new HttpGet(url);
+					request.addHeader("origin", getPackageName());
+					HttpClient client = new DefaultHttpClient();
+					HttpResponse response = client.execute(request);
+					String result = EntityUtils.toString(response.getEntity(), "UTF-8");
 					Looper.prepare();
-					Toast.makeText(mContext, mResult, Toast.LENGTH_LONG).show();
+					Toast.makeText(getApplicationContext(), result, Toast.LENGTH_LONG).show();
 					Looper.loop();
-
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -190,7 +275,7 @@ public class MainActivity extends Activity implements OnClickListener {
 }
 ```
 
-http通信を行うため、AndroidManifest.xmlに、INTERNETのPermissionを設定してください。
+HTTP通信を行うため、AndroidManifest.xmlに、INTERNETのPermissionを追加してください。
 
 AndroidManifest.xml
 
@@ -204,6 +289,7 @@ AndroidManifest.xml
     <uses-sdk
         android:minSdkVersion="14"
         android:targetSdkVersion="21" />
+
     <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
@@ -228,41 +314,49 @@ AndroidManifest.xml
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
 <a href="DeviceConnectApplicationManual/image10.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image10.png" border="0"
- width="360" height="640" alt="" /></a>
-
+    <img src="DeviceConnectApplicationManual/image10.png" border="0" width="160" alt="" />
+</a>
 
 Buttonを押す事で、端末にインストールされているDevice Connect 1.0 デバイスプラグインの情報を取得して、Toastで表示する事が出来ます。
 
 <a href="DeviceConnectApplicationManual/image11.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image11.png" border="0"
- width="360" height="640" alt="" /></a>
- 
+    <img src="DeviceConnectApplicationManual/image11.png" border="0" width="160" alt="" />
+</a> 
 
-## <a name="section3">3. SDKを用いたAndroidアプリケーションの開発
+## <a name="section4">4. SDKを用いたAndroidアプリケーションの開発</a>
+
 Device Connectとの通信には、いくつかの手順を行う必要があります。Androidでアプリケーションを開発する際に、最初にAccessTokenを取得します。また、接続したハードウェアのServiceIdをService Discovery Profileにアクセスして取得します。AccessTokenとServiceIdを用いて、操作したいハードウェアのプラグインに対して処理の送信が可能となります。
 
 <a href="DeviceConnectApplicationManual/image12.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image12.png" border="0"
- width="202" height="226" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image12.png" border="0" width="380" alt="" />
+</a>
  
 
-### <a name="section3_1">3.1. AccessTokenをDevice Connectから取得
+### <a name="section4_1">4.1. AccessTokenをDevice Connectから取得</a>
+
 Device Connectにアクセスするアプリは、OAuth(Local)認証で用いるAccessTokenを、Device Connect Managerより発行してもらう必要があります。本サンプルから、Device Connect SDK Android版を用いて解説します。
 
-#### <a name="section3_1_1">3.1.1. dConnectSDKAndroidのインポート
+#### <a name="section4_1_1">4.1.1. dConnectSDKAndroidのインポート</a>
 
 AndroidStudioのGradle Scriptの欄から「build.gradle」を開き以下のような内容を追記します。
 
- build.gradle
+build.gradle
  
- ```gradle
+```gradle
  apply plugin: 'com.android.application'
 
 android {
     compileSdkVersion 21
     buildToolsVersion "21.1.1"
 
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/NOTICE.txt'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/DEPENDENCIES.txt'
+    }
     defaultConfig {
         applicationId "com.example.androidappsample"
         minSdkVersion 17
@@ -282,25 +376,27 @@ repositories {
     maven { url 'http://raw.github.com/DeviceConnect/DeviceConnect-Android/master/dConnectSDK/dConnectSDKForAndroid/repository/' }
 }
 
+configurations {
+    all*.exclude group: 'org.apache.httpcomponents', module: 'httpclient'
+    all*.exclude group: 'commons-logging', module: 'commons-logging'
+    all*.exclude group: 'com.android.support', module: 'support-v4'
+}
 
 dependencies {
-    configurations {
-        all*.exclude group: 'com.android.support', module: 'support-v4'
-    }
     compile fileTree(dir: 'libs', include: ['*.jar'])
     compile 'com.android.support:appcompat-v7:21.0.3'
-    compile 'org.deviceconnect:dconnect-sdk-for-android:1.0.0'
+    compile 'org.deviceconnect:dconnect-sdk-for-android:1.0.1'
 }
- ```
+```
  
- repositoriesタグにより、GitHubからSDKをダウンロードすることができます。
- configurationタグによって、support-v4ライブラリの重複を防ぐための処理を追加しています。<br>
- GradleScriptを編集すると、以下の図のようにGradleをビルドするかどうかを尋ねられるので、「Sync Now」でGradleをビルドします。
+repositoriesタグにより、GitHubからSDKをダウンロードすることができます。
+configurationタグによって、support-v4ライブラリの重複を防ぐための処理を追加しています。<br>
+GradleScriptを編集すると、以下の図のようにGradleをビルドするかどうかを尋ねられるので、「Sync Now」でGradleをビルドします。
  
  
 GradleScriptのビルドに成功すると、dconnect-sdk-for-androidがインポートされます。
 
-#### <a name="section3_1_2">3.1.2. AccessToken取得部の実装
+#### <a name="section4_1_2">4.1.2. AccessToken取得部の実装</a>
 画面にボタンを追加して、ボタン押下でAccessToken取得処理を行わせるように実装します。
 
 res/layout/main_activity.xml
@@ -328,7 +424,6 @@ res/layout/main_activity.xml
 ```
 
 MainActivity.java
-
 
 ```java
 package com.example.androidappsample;
@@ -392,16 +487,6 @@ public class MainActivity extends Activity implements OnClickListener {
             SettingsProfileConstants.PROFILE_NAME,
             SystemProfileConstants.PROFILE_NAME,
             VibrationProfileConstants.PROFILE_NAME,
-
-            // 独自プロファイル "light",
-            "camera",
-            "temperature",
-            "dice",
-            "sphero",
-            "drive_controller",
-            "remote_controller",
-            "mhealth",
-
     };
 
     @Override
@@ -422,13 +507,14 @@ public class MainActivity extends Activity implements OnClickListener {
                     @Override
                     public void run() {
                         try {
-                            String url = "http://localhost:4035/gotapi/system";
-                            HttpGet mMethod = new HttpGet(url);
-                            DefaultHttpClient mClient = new DefaultHttpClient();
-                            HttpResponse response = mClient.execute(mMethod);
-                            String mResult = EntityUtils.toString(response.getEntity(), "UTF-8");
+                            String url = "http://localhost:4035/gotapi/availability";
+                            HttpGet request = new HttpGet(url);
+                            request.addHeader("origin", getPackageName());
+                            HttpClient client = new DefaultHttpClient();
+                            HttpResponse response = client.execute(request);
+                            String result = EntityUtils.toString(response.getEntity(), "UTF-8");
                             Looper.prepare();
-                            Toast.makeText(mContext, mResult, Toast.LENGTH_LONG).show();
+                            Toast.makeText(mContext, result, Toast.LENGTH_LONG).show();
                             Looper.loop();
                         } catch (Exception e) {
                             e.printStackTrace();
@@ -437,30 +523,28 @@ public class MainActivity extends Activity implements OnClickListener {
                 })).start();
                 break;
             case R.id.button2:
-                String host = "localhost";
-                int port = 4035;
                 String appName = getResources().getString(R.string.app_name);
-                AuthProcesser.asyncAuthorize(host, port, false, getPackageName(),
+                AuthProcesser.asyncAuthorize("localhost", 4035, false, getPackageName(),
                         appName, scopes, mAuthHandler);
                 break;
         }
     }
     /**
      * Local OAuth のリスナー. */
-    private AuthProcesser.AuthorizationHandler mAuthHandler
-            = new AuthProcesser.AuthorizationHandler() {
-
+    private AuthProcesser.AuthorizationHandler mAuthHandler = new AuthProcesser.AuthorizationHandler() {
         @Override
          public void onAuthorized(final String clientId, 
                                   final String accessToken) {
             mClientId = clientId;
             mAccessToken = accessToken;
             mError = null;
-            MainActivity.this.runOnUiThread(new Runnable() { @Override
-                                                             public void run() {
-                Toast.makeText(MainActivity.this, "Success. AccessToken="
-                        + mAccessToken + " ClientId=" + clientId, Toast.LENGTH_LONG).show();
-            } });
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    Toast.makeText(MainActivity.this, "Success. AccessToken="
+                            + mAccessToken + " ClientId=" + clientId, Toast.LENGTH_LONG).show();
+                }
+            });
         }
         @Override
         public void onAuthFailed(final ErrorCode error) {
@@ -482,23 +566,24 @@ public class MainActivity extends Activity implements OnClickListener {
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
 <a href="DeviceConnectApplicationManual/image18.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image18.png" border="0"
- width="360" height="640" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image18.png" border="0" width="160" alt="" />
+</a>
 
 「Get AccessToken」Buttonを押す事で、AccessToken取得処理が実行され、認証画面が表示されます。
 
 <a href="DeviceConnectApplicationManual/image19.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image19.png" border="0"
- width="360" height="640" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image19.png" border="0" width="160" alt="" />
+</a>
 
 認証を行うと、ToastでAccessTokenが表示されます。
 
 <a href="DeviceConnectApplicationManual/image20.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image20.png" border="0"
- width="360" height="640" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image20.png" border="0" width="160" alt="" />
+</a>
  
 
-### <a name="section3_2">3.2. ServiceDiscoveryの実装
+### <a name="section4_2">4.2. ServiceDiscoveryの実装</a>
+
 デバイス一覧を取得するためのServiceDiscoveryの実装を行います。
 画面にボタンを追加して、ボタン押下でServiceDiscovery処理を行わせるように実装します。
 また、Toastで表示していた応答を、EditTextにて表示できるように変更も行います。
@@ -610,32 +695,23 @@ public class MainActivity extends Activity implements OnClickListener {
      * Local OAuthに使用するスコープ一覧.
      */
     private String[] scopes = {
-            ServiceInformationProfileConstants.PROFILE_NAME,
             AuthorizationProfileConstants.PROFILE_NAME,
             BatteryProfileConstants.PROFILE_NAME,
             ConnectProfileConstants.PROFILE_NAME,
             DeviceOrientationProfileConstants.PROFILE_NAME,
             FileDescriptorProfileConstants.PROFILE_NAME,
             FileProfileConstants.PROFILE_NAME,
+            LightProfileConstants.PROFILE_NAME,
             MediaPlayerProfileConstants.PROFILE_NAME,
             MediaStreamRecordingProfileConstants.PROFILE_NAME,
             ServiceDiscoveryProfileConstants.PROFILE_NAME,
             NotificationProfileConstants.PROFILE_NAME,
             PhoneProfileConstants.PROFILE_NAME,
             ProximityProfileConstants.PROFILE_NAME,
+            ServiceInformationProfileConstants.PROFILE_NAME,
             SettingsProfileConstants.PROFILE_NAME,
             SystemProfileConstants.PROFILE_NAME,
             VibrationProfileConstants.PROFILE_NAME,
-
-            // 独自プロファイル "light",
-            "camera",
-            "temperature",
-            "dice",
-            "sphero",
-            "drive_controller",
-            "remote_controller",
-            "mhealth",
-
     };
 
     @Override
@@ -664,12 +740,13 @@ public class MainActivity extends Activity implements OnClickListener {
                     public void run() {
                         try {
                             String url = "http://localhost:4035/gotapi/system";
-                            HttpGet mMethod = new HttpGet(url);
-                            DefaultHttpClient mClient = new DefaultHttpClient();
-                            HttpResponse response = mClient.execute(mMethod);
-                            String mResult = EntityUtils.toString(response.getEntity(), "UTF-8");
+                            HttpGet request = new HttpGet(url);
+                            request.addHeader("origin", getPackageName());
+                            HttpClient client = new DefaultHttpClient();
+                            HttpResponse response = client.execute(request);
+                            String result = EntityUtils.toString(response.getEntity(), "UTF-8");
                             Looper.prepare();
-                            Toast.makeText(mContext, mResult, Toast.LENGTH_LONG).show();
+                            Toast.makeText(mContext, result, Toast.LENGTH_LONG).show();
                             Looper.loop();
                         } catch (Exception e) {
                             e.printStackTrace();
@@ -678,18 +755,14 @@ public class MainActivity extends Activity implements OnClickListener {
                 })).start();
                 break;
             case R.id.button2:
-                String host = "localhost";
-                int port = 4035;
                 String appName = getResources().getString(R.string.app_name);
-                AuthProcesser.asyncAuthorize(host, port, false, getPackageName(), appName, scopes, mAuthHandler); break;
+                AuthProcesser.asyncAuthorize("localhost", 4035, false, getPackageName(), appName, scopes, mAuthHandler);
+                break;
             case R.id.button3:
                 (new Thread(new Runnable() {
                     @Override
                     public void run() {
                         DConnectMessage message = new DConnectResponseMessage(DConnectMessage.RESULT_ERROR);
-                        if (devices != null) {
-                            devices = null;
-                        }
                         devices = new ArrayList<SmartDevice>();
                         try {
                             URIBuilder builder = new URIBuilder();
@@ -699,8 +772,9 @@ public class MainActivity extends Activity implements OnClickListener {
                             builder.setPort(4035);
                             builder.addParameter(DConnectMessage.EXTRA_ACCESS_TOKEN, mAccessToken);
                             HttpUriRequest request = new HttpGet(builder.build());
-                            DefaultHttpClient mClient = new DefaultHttpClient();
-                            HttpResponse response = mClient.execute(request);
+                            request.addHeader("origin", getPackageName());
+                            HttpClient client = new DefaultHttpClient();
+                            HttpResponse response = client.execute(request);
                             message = (new HttpMessageFactory()).newDConnectMessage(response);
                         } catch (URISyntaxException e) {
                             e.printStackTrace();
@@ -734,9 +808,11 @@ public class MainActivity extends Activity implements OnClickListener {
                                         service.get(ServiceDiscoveryProfileConstants.PARAM_NAME).toString() + ", "); }
                         }
                         runOnUiThread(new Runnable() {
+                            @Override
                             public void run() {
                                 mEditText1.setText(sb);
-                            } });
+                            }
+                        });
                     }
                 })).start();
                 break;
@@ -744,12 +820,9 @@ public class MainActivity extends Activity implements OnClickListener {
     }
     /**
      * Local OAuth のリスナー. */
-    private AuthProcesser.AuthorizationHandler mAuthHandler
-            = new AuthProcesser.AuthorizationHandler() {
-
+    private AuthProcesser.AuthorizationHandler mAuthHandler = new AuthProcesser.AuthorizationHandler() {
         @Override
-         public void onAuthorized(final String clientId,
-                                  final String accessToken) {
+         public void onAuthorized(final String clientId, final String accessToken) {
             mClientId = clientId;
             mAccessToken = accessToken;
             mError = null;
@@ -968,18 +1041,17 @@ public class SmartService {
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
 <a href="DeviceConnectApplicationManual/image21.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image21.png" border="0"
- width="360" height="640" alt="" /></a>
-
+    <img src="DeviceConnectApplicationManual/image21.png" border="0" width="160" alt="" />
+</a>
 
 「Service Discovery」Buttonを押す事で、Service Discovery処理が実行され、デバイスの情報が表示されます。
 
 <a href="DeviceConnectApplicationManual/image22.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image22.png" border="0"
- width="360" height="640" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image22.png" border="0" width="160" alt="" />
+</a>
  
  
-### <a name="section3_3">3.3.デバイスプラグインのRESTfulでの問い合わせ処理実装
+### <a name="section4_3">4.3.デバイスプラグインのRESTfulでの問い合わせ処理実装</a>
 
 ここまでの実装で取得した「AccessToken」「ServiceId」を使用して、デバイスプラグインへRESTfulでの問い合わせ処理の実装を行います。
 ここでは、画面にボタンを追加して、ボタン押下でService Discoveryで最初に発見されたデバイスプラグインに対して、「/serviceinformation」を実行し、その応答を得る実装を行います。
@@ -1115,16 +1187,6 @@ public class MainActivity extends Activity implements OnClickListener {
             SettingsProfileConstants.PROFILE_NAME,
             SystemProfileConstants.PROFILE_NAME,
             VibrationProfileConstants.PROFILE_NAME,
-
-            // 独自プロファイル "light",
-            "camera",
-            "temperature",
-            "dice",
-            "sphero",
-            "drive_controller",
-            "remote_controller",
-            "mhealth",
-
     };
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -1153,12 +1215,13 @@ public class MainActivity extends Activity implements OnClickListener {
                     public void run() {
                         try {
                             String url = "http://localhost:4035/gotapi/system";
-                            HttpGet mMethod = new HttpGet(url);
-                            DefaultHttpClient mClient = new DefaultHttpClient();
-                            HttpResponse response = mClient.execute(mMethod);
-                            String mResult = EntityUtils.toString(response.getEntity(), "UTF-8");
+                            HttpGet reqeust = new HttpGet(url);
+                            request.addHeader("origin", getPackageName());
+                            HttpClient client = new DefaultHttpClient();
+                            HttpResponse response = client.execute(reqeust);
+                            String result = EntityUtils.toString(response.getEntity(), "UTF-8");
                             Looper.prepare();
-                            Toast.makeText(mContext, mResult, Toast.LENGTH_LONG).show();
+                            Toast.makeText(mContext, result, Toast.LENGTH_LONG).show();
                             Looper.loop();
                         } catch (Exception e) {
                             e.printStackTrace();
@@ -1167,10 +1230,8 @@ public class MainActivity extends Activity implements OnClickListener {
                 })).start();
                 break;
             case R.id.button2:
-                String host = "localhost";
-                int port = 4035;
                 String appName = getResources().getString(R.string.app_name);
-                AuthProcesser.asyncAuthorize(host, port, false, getPackageName(),
+                AuthProcesser.asyncAuthorize("localhost", 4035, false, getPackageName(),
                         appName, scopes, mAuthHandler);
                 break;
             case R.id.button3:
@@ -1178,9 +1239,6 @@ public class MainActivity extends Activity implements OnClickListener {
                     @Override
                     public void run() {
                         DConnectMessage message = new DConnectResponseMessage(DConnectMessage.RESULT_ERROR);
-                        if (devices != null) {
-                            devices = null;
-                        }
                         devices = new ArrayList<SmartDevice>();
                         try {
                             URIBuilder builder = new URIBuilder();
@@ -1190,8 +1248,9 @@ public class MainActivity extends Activity implements OnClickListener {
                             builder.setPort(4035);
                             builder.addParameter(DConnectMessage.EXTRA_ACCESS_TOKEN, mAccessToken);
                             HttpUriRequest request = new HttpGet(builder.build());
-                            DefaultHttpClient mClient = new DefaultHttpClient();
-                            HttpResponse response = mClient.execute(request);
+                            request.addHeader("origin", getPackageName());
+                            DefaultHttpClient client = new DefaultHttpClient();
+                            HttpResponse response = client.execute(request);
                             message = (new HttpMessageFactory()).newDConnectMessage(response);
                         } catch (URISyntaxException e) {
                             e.printStackTrace();
@@ -1227,9 +1286,11 @@ public class MainActivity extends Activity implements OnClickListener {
                                         + ", "); }
                         }
                         runOnUiThread(new Runnable() {
+                            @Override
                             public void run() {
                                 mEditText1.setText(sb);
-                            } });
+                            }
+                        });
                     }
                 })).start();
                 break;
@@ -1251,12 +1312,13 @@ public class MainActivity extends Activity implements OnClickListener {
                         uriBuilder.addParameter(DConnectMessage.EXTRA_ACCESS_TOKEN, mAccessToken);
                         try {
                             HttpUriRequest req = new HttpGet(uriBuilder.build());
-                            DefaultHttpClient mCli = new DefaultHttpClient();
-                            HttpResponse res = mCli.execute(req);
-                            final String mResult = EntityUtils.toString(res.getEntity(), "UTF-8");
+                            req.addHeader("origin", getPackageName());
+                            HttpClient client = new DefaultHttpClient();
+                            HttpResponse res = client.execute(req);
+                            final String result = EntityUtils.toString(res.getEntity(), "UTF-8");
                             runOnUiThread(new Runnable() {
                                 public void run() {
-                                    mEditText1.setText(mResult);
+                                    mEditText1.setText(result);
                                 } });
                         } catch (IOException e) {
                             e.printStackTrace();
@@ -1283,16 +1345,18 @@ public class MainActivity extends Activity implements OnClickListener {
             mClientId = clientId;
             mAccessToken = accessToken;
             mError = null;
-            MainActivity.this.runOnUiThread(new Runnable() { @Override
-                                                             public void run() {
-                final String oauthMessage = "Success. AccessToken="
-                        + mAccessToken + " ClientId=" + clientId;
-                runOnUiThread(new Runnable() {
-                    public void run() {
-                        Toast.makeText(MainActivity.this, oauthMessage, Toast.LENGTH_LONG).show();
-                        mEditText1.setText(oauthMessage);
-                    } });
-
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    final String oauthMessage = "Success. AccessToken="
+                            + mAccessToken + " ClientId=" + clientId;
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            Toast.makeText(MainActivity.this, oauthMessage, Toast.LENGTH_LONG).show();
+                            mEditText1.setText(oauthMessage);
+                        }
+                    });
             } });
         }
         @Override
@@ -1315,50 +1379,49 @@ public class MainActivity extends Activity implements OnClickListener {
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
 <a href="DeviceConnectApplicationManual/image23.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image23.png" border="0"
- width="360" height="640" alt="" /></a>
-
+    <img src="DeviceConnectApplicationManual/image23.png" border="0" width="160" alt="" />
+</a>
 
 「Get AccessToken」Button を押下し、認証を行い、AccessTokenを取得する。
 
 <a href="DeviceConnectApplicationManual/image24.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image24.png" border="0"
- width="360" height="640" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image24.png" border="0" width="160" alt="" />
+</a>
 
 <a href="DeviceConnectApplicationManual/image25.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image25.png" border="0"
- width="360" height="640" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image25.png" border="0" width="160" alt="" />
+</a>
 
 「Network Service Discovery」Buttonを押下し、デバイス一覧を取得します。
 
 <a href="DeviceConnectApplicationManual/image26.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image26.png" border="0"
- width="360" height="640" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image26.png" border="0" width="160" alt="" />
+</a>
 
 「Device」Buttonを押下し、デバイスの情報を取得します。この例では、サンプルのデバイスプラグインのデバイス情報が表示されます。
 
 <a href="DeviceConnectApplicationManual/image27_1.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image27_1.png" border="0"
- width="360" height="640" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image27_1.png" border="0" width="160" alt="" />
+</a>
 
 <a href="DeviceConnectApplicationManual/image27_2.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image27_2.png" border="0"
- width="360" height="640" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image27_2.png" border="0" width="160" alt="" />
+</a>
 
+## <a name="section5">5. Appendix</a>
+### <a name="section5_1">5.1. ライブラリの自動インポート</a>
 
-## <a name="section4">4. Appendix
-### <a name="section4_1">4.1. ライブラリの自動インポート
 Android Studioでは、必要なライブラリは、自動でインポートを行ってくれる機能があります。
-それを使用することによって、インポート文を入力する手間が省くことができます。<br>
-まずは、AndroidStudioの[タイトル]>[Preferences]を選択します。<br>
-<a href="DeviceConnectApplicationManual/image42.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image42.png" border="0"
- width="212" height="239" alt="" /></a><br>
- 
- [Editor]>[Auto Import]の[Optimize imports on the fly]にチェックを入れることで、ソースコードで必要なインポート文を自動でインポートしてくれるようになります。<br>
+それを使用することによって、インポート文を入力する手間が省くことができます。
 
+まずは、AndroidStudioの[タイトル]>[Preferences]を選択します。
+
+<a href="DeviceConnectApplicationManual/image42.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image42.png" border="0" width="212" alt="" />
+</a>
  
- <a href="DeviceConnectApplicationManual/image43.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image43.png" border="0"
- width="614" height="422" alt="" /></a>
-  
+[Editor]>[Auto Import]の[Optimize imports on the fly]にチェックを入れることで、ソースコードで必要なインポート文を自動でインポートしてくれるようになります。
+
+<a href="DeviceConnectApplicationManual/image43.png" target="_blank">
+    <img src="DeviceConnectApplicationManual/image43.png" border="0" width="614" alt="" />
+</a>

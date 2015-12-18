@@ -1,5 +1,5 @@
 ## 目次
-* [1. Android ThetaプラグインのBuildに必要なパッケージ](#section1)<br>
+* [1. Android ThetaプラグインのBuildに必要なパッケージ](#section1)
    * [1.1. Device Connect SDK](#section1.1)
    * [1.2. 外部SDK](#section1.2)
 * [2. プロジェクトのビルド手順](#section2)
@@ -9,24 +9,25 @@
      * [2.2.1. dConnectDeviceThetaのImport](#section2.2.1)
      * [2.2.2. dConnectDeviceThetaのBuild](#section2.2.2)
 
-## <a name="section1"> 1. Android ThetaプラグインのBuildに必要なパッケージ</a><br>
+## <a name="section1"> 1. Android ThetaプラグインのBuildに必要なパッケージ</a>
+
 Android ThetaプラグインのBuildに必要なパッケージは以下の通りになります。
 
-### <a name="section1.1"> 1.1. Device Connect SDK</a><br>
+### <a name="section1.1"> 1.1. Device Connect SDK</a>
 
 |項目|説明|
 |:--|:--|
 |dConnectDevicePluginSDK|デバイスプラグイン用のSDK。dConnectSDKAndroidをライブラリとして参照。|
 |dConnectSDKAndroid|Androidに関連する部分のSDK。|
 
-### <a name="section1.2"> 1.2. 外部SDK</a><br>
+### <a name="section1.2"> 1.2. 外部SDK</a>
 |項目|説明|
 |:--|:--|
 |RICOH THETA SDK for Android|Android端末からRICOH THETAにアクセスするためのAPIを提供するSDK。|
 
-## <a name="section2"> 2. プロジェクトのBuild手順</a><br>
+## <a name="section2"> 2. プロジェクトのBuild手順</a>
 {レポジトリフォルダ}は、githubからプロジェクトをチェックアウトしたフォルダを指します。<br>
-また、本書ではandroidフォルダにプロジェクトをチェックアウトしたことを前提で説明を行います。<br>
+また、本書ではandroidフォルダにプロジェクトをチェックアウトしたことを前提で説明を行います。
 
 ### <a name="section2.1">2.1. 外部SDKの設定</a>
 
@@ -96,7 +97,7 @@ Importが終わったら、このようなウィンドウが表示されます�
 <img src="ThetaAndroid/screenshot004b.png" border="0"
  width="400" alt="" /></a>
 
-新しくウィンドウが出てきます。まず左側のAndroid Application内のdConnectDeviceSpheroを選択すると右側のような画面が出てきます。
+新しくウィンドウが出てきます。まず左側のAndroid Application内のdConnectDeviceThetaを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。<br>
 
 <a href="ThetaAndroid/screenshot006.png" target="_blank">
