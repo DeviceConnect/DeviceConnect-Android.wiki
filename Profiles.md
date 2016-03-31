@@ -15,6 +15,7 @@
 |[[Event|Event-Profile]]|各ProfileのイベントAPIを取り扱う抽象Profile|
 |[[File|File-Profile]]|ファイル操作機能を提供するProfile|
 |[[FileDescriptor|FileDescriptor-Profile]]|ファイルディスクリプタ操作機能を提供するProfile|
+|[[GPIO|GPIO-Profile]]|General Purpose Input/Output（汎用入出力）にアクセスする機能を提供するProfile|
 |[[Health|Health-Profile]]|Health関連のイベント通知機能を提供するProfile|
 |[[HumanDetect|HumanDetect-Profile]]|画像による人体検出機能を提供するProfile|
 |[[Humidity|Humidity-Profile]]|湿度を取得する機能を提供するProfile|

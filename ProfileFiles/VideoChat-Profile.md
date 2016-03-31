@@ -195,7 +195,10 @@ VideoChatの接続を行う。
 |Extra|映像リソースURI|video|String|○|<ul><li>true: デバイス標準のカメラから取得できる映像を利用する。</li><li>false: 映像リソースを利用しない。</li><li>URI: 指定されたURIにある映像リソースを利用する。</li></ul>省略された場合は、trueと同じ扱い。|
 |Extra|音声リソースURI|audio|String|○|<ul><li>true: デバイス標準のマイクから取得できる映像を利用する。</li><li>false: 音声リソースを利用しない。</li><li>URI: 指定されたURIにある音声リソースを利用する。</li></ul>省略された場合は、trueと同じ扱い。|
 |Extra|コンフィグ|config|String|○|必要に応じてAPIキー等を格納する文字列|
-
+|Extra|出力設定|outputs|String|○|<ul><li>HOST表示: host</li><li>アプリケーション表示:app</li></ul>ホストデバイスの画面上に表示する場合はhostを指定する。省略された場合はhost指定として動作する。アプリケーション等でURIを参照して表示する場合は、appを指定する。|
+|Extra|サンプリング周波数|audioSampleRate|int|○|<ul><li>48000</li><li>44100</li><li>32000</li><li>22050</li></ul>サンプリング周波数を設定する。省略された場合は48000。|
+|Extra|量子化ビット数|audioBitDepth|String|○|<ul><li>PCM_8BIT</li><li>PCM_16BIT</li><li>PCM_FLOAT</li></ul>量子化ビット数を設定する。省略された場合はPCM_FLOAT。|
+|Extra|チャンネル数|audioChannel|String|○|<ul><li>Monaural</li><li>Stereo</li></ul>チャンネル数を設定する。省略され場合は、Monaural。|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -386,7 +389,7 @@ VideoChatの接続を行う。
   <tr>
     <td><b>Intent</b></td>
     <td><b>論理名</b></td>
-    <td colspan="2" text-align="center"><b>物理名</b></td>
+    <td colspan="4" text-align="center"><b>物理名</b></td>
     <td><b>データ型</b></td>
     <td><b>省略</b></td>
     <td><b>設定値</b></td>
@@ -394,7 +397,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Action</td>
     <td>操作内容</td>
-    <td colspan="2" text-align="center">-</td>
+    <td colspan="4" text-align="center">-</td>
     <td>String</td>
     <td>-</td>
     <td>org.deviceconnect.action.EVENT</td>
@@ -402,7 +405,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Component</td>
     <td>呼び出し先Receiver名</td>
-    <td colspan="2" text-align="center">-</td>
+    <td colspan="4" text-align="center">-</td>
     <td>ComponentName</td>
     <td>-</td>
     <td>リクエスト送信先Receiver</td>
@@ -410,7 +413,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>サービスID</td>
-    <td colspan="2" text-align="center">serviceId</td>
+    <td colspan="4" text-align="center">serviceId</td>
     <td>String</td>
     <td>-</td>
     <td>取得対象スマートデバイス</td>
@@ -418,7 +421,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>セッションキー</td>
-    <td colspan="2" text-align="center">sessionKey</td>
+    <td colspan="4" text-align="center">sessionKey</td>
     <td>String</td>
     <td>-</td>
     <td>イベントセッションID</td>
@@ -426,7 +429,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>プロファイル名</td>
-    <td colspan="2" text-align="center">profile</td>
+    <td colspan="4" text-align="center">profile</td>
     <td>String</td>
     <td>-</td>
     <td>videochat</td>
@@ -434,7 +437,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>コールバック名</td>
-    <td colspan="2" text-align="center">attribute</td>
+    <td colspan="4" text-align="center">attribute</td>
     <td>String</td>
     <td>-</td>
     <td>oncall</td>
@@ -442,7 +445,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>オブジェクト</td>
-    <td colspan="2" text-align="center">oncall</td>
+    <td colspan="4" text-align="center">oncall</td>
     <td>Bundle[]</td>
     <td>-</td>
     <td>通話を開始したデバイスの情報の配列。</td>
@@ -450,8 +453,8 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td rowspan=4></td>
-    <td>name</td>
+    <td rowspan=30></td>
+    <td colspan=3>name</td>
     <td>String</td>
     <td>-</td>
     <td>発信元デバイスの名前。</td>
@@ -459,26 +462,238 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td>addressId</td>
+    <td colspan=3>addressId</td>
     <td>String</td>
     <td>-</td>
     <td>発信元デバイスのアドレス。</td>
   </tr>
   <tr>
     <td>Extra</td>
-    <td>属性値</td>
-    <td>video</td>
-    <td>String</td>
+    <td>相手局リソース情報</td>
+    <td colspan=3>remote</td>
+    <td>Bundle[]</td>
     <td>○</td>
-    <td>映像のリソースURI。</td>
+    <td>相手局リソース情報</td>
   </tr>
   <tr>
     <td>Extra</td>
-    <td>属性値</td>
-    <td>audio</td>
+    <td>映像関連情報</td>
+    <td rowspan=6></td>
+    <td colspan=2>video</td>
+    <td>Bundle[]</td>
+    <td>○</td>
+    <td>映像関連情報</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>映像リソースURI</td>
+    <td rowspan=5></td>
+    <td colspan=1>uri</td>
     <td>String</td>
     <td>○</td>
-    <td>音声のリソースURI。</td>
+    <td>映像のリソースURI。省略された場合は映像無し。但し、videoとaudioの両方が省略されることは無い。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>MIME Type</td>
+    <td colspan=1>mimeType</td>
+    <td>String</td>
+    <td>○</td>
+    <td>映像リソースのMIMEタイプ。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>フレームレート</td>
+    <td colspan=1>frameRate</td>
+    <td>int</td>
+    <td>○</td>
+    <td>映像リソースのフレームレート。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>幅</td>
+    <td colspan=1>width</td>
+    <td>int</td>
+    <td>○</td>
+    <td>通知時点での幅（可変）</td>
+  <tr>
+    <td>Extra</td>
+    <td>高さ</td>
+    <td colspan=1>height</td>
+    <td>int</td>
+    <td>○</td>
+    <td>通知時点での高さ（可変）</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>音声関連情報</td>
+    <td rowspan=7></td>
+    <td colspan=2>audio</td>
+    <td>Bundle[]</td>
+    <td>○</td>
+    <td>音声関連情報</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>音声リソースURI</td>
+    <td rowspan=6></td>
+    <td colspan=1>uri</td>
+    <td>String</td>
+    <td>○</td>
+    <td>音声のリソースURI。省略された場合は音声無し。但し、videoとaudioの両方が省略されることは無い。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>MIME Type</td>
+    <td colspan=1>mimeType</td>
+    <td>String</td>
+    <td>○</td>
+    <td>音声リソースのMIMEタイプ。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>サンプルレート</td>
+    <td colspan=1>sampleRate</td>
+    <td>int</td>
+    <td>○</td>
+    <td>音声リソースのサンプルレート。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>チャンネル数</td>
+    <td colspan=1>channels</td>
+    <td>int</td>
+    <td>○</td>
+    <td>音声リソースのチャンネル数。</td>
+  <tr>
+    <td>Extra</td>
+    <td>サンプルサイズ</td>
+    <td colspan=1>sampleSize</td>
+    <td>int</td>
+    <td>○</td>
+    <td>音声リソースのサンプルサイズ。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>ブロックサイズ</td>
+    <td colspan=1>blockSize</td>
+    <td>int</td>
+    <td>○</td>
+    <td>音声リソースのブロックサイズ。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>自局リソース情報</td>
+    <td colspan=3>local</td>
+    <td>Bundle[]</td>
+    <td>○</td>
+    <td>自局リソース情報</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>映像関連情報</td>
+    <td rowspan=6></td>
+    <td colspan=2>video</td>
+    <td>Bundle[]</td>
+    <td>○</td>
+    <td>映像関連情報</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>映像リソースURI</td>
+    <td rowspan=5></td>
+    <td colspan=1>uri</td>
+    <td>String</td>
+    <td>○</td>
+    <td>映像のリソースURI。省略された場合は映像無し。但し、videoとaudioの両方が省略されることは無い。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>MIME Type</td>
+    <td colspan=1>mimeType</td>
+    <td>String</td>
+    <td>○</td>
+    <td>映像リソースのMIMEタイプ。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>フレームレート</td>
+    <td colspan=1>frameRate</td>
+    <td>int</td>
+    <td>○</td>
+    <td>映像リソースのフレームレート。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>幅</td>
+    <td colspan=1>width</td>
+    <td>int</td>
+    <td>○</td>
+    <td>通知時点での幅（可変）</td>
+  <tr>
+    <td>Extra</td>
+    <td>高さ</td>
+    <td colspan=1>height</td>
+    <td>int</td>
+    <td>○</td>
+    <td>通知時点での高さ（可変）</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>音声関連情報</td>
+    <td rowspan=7></td>
+    <td colspan=2>audio</td>
+    <td>Bundle[]</td>
+    <td>○</td>
+    <td>音声関連情報</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>音声リソースURI</td>
+    <td rowspan=6></td>
+    <td colspan=1>uri</td>
+    <td>String</td>
+    <td>○</td>
+    <td>音声のリソースURI。省略された場合は音声無し。但し、videoとaudioの両方が省略されることは無い。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>MIME Type</td>
+    <td colspan=1>mimeType</td>
+    <td>String</td>
+    <td>○</td>
+    <td>音声リソースのMIMEタイプ。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>サンプルレート</td>
+    <td colspan=1>sampleRate</td>
+    <td>int</td>
+    <td>○</td>
+    <td>音声リソースのサンプルレート。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>チャンネル数</td>
+    <td colspan=1>channels</td>
+    <td>int</td>
+    <td>○</td>
+    <td>音声リソースのチャンネル数。</td>
+  <tr>
+    <td>Extra</td>
+    <td>サンプルサイズ</td>
+    <td colspan=1>sampleSize</td>
+    <td>int</td>
+    <td>○</td>
+    <td>音声リソースのサンプルサイズ。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>ブロックサイズ</td>
+    <td colspan=1>blockSize</td>
+    <td>int</td>
+    <td>○</td>
+    <td>音声リソースのブロックサイズ。</td>
   </tr>
 </table>
 
