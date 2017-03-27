@@ -21,7 +21,8 @@
 スマートデバイスが持つエアーコンディショナー機器を操作する機能を提供するAPI。
 
 ## 参考API
-なし
+### ECHONET Lite
+http://echonet.jp/spec_g/
 
 ## <a name="airconditioner_get_power_status">AirConditioner Get Power Status API
 
@@ -116,7 +117,7 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|airconditioner|
-|Extra|取得対象属性|attribute|String|-|operationpowersaving|
+|Extra|取得対象属性|attribute|String|-|powersaving|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -124,7 +125,7 @@
 |Action|操作内容|-|String|-|org.deviceconnect.action.RESPONSE|
 |Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
-|Extra|節電動作設定|operationpowersaving|String|-|PowerSaving：節電動作中<br>Normal：通常動作中<br>Unknown：不明|
+|Extra|節電動作設定|powersaving|String|-|PowerSaving：節電動作中<br>Normal：通常動作中<br>Unknown：不明|
 
 ## <a name="airconditioner_set_operation_power_saving">AirConditioner Set Operation Power Saving API
 
@@ -143,8 +144,8 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|airconditioner|
-|Extra|取得対象属性|attribute|String|-|operationpowersaving|
-|Extra|節電動作設定|operationpowersaving|String|-|PowerSaving：節電動作中<br>Normal：通常動作中|
+|Extra|取得対象属性|attribute|String|-|powersaving|
+|Extra|節電動作設定|powersaving|String|-|PowerSaving：節電動作中<br>Normal：通常動作中|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -170,7 +171,7 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|airconditioner|
-|Extra|取得対象属性|attribute|String|-|operationmodesetting|
+|Extra|取得対象属性|attribute|String|-|modesetting|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -178,7 +179,7 @@
 |Action|操作内容|-|String|-|org.deviceconnect.action.RESPONSE|
 |Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
-|Extra|運転モード設定|operationmodesetting|String|-|Automatic:自動<br>Cooling:冷房<br>Heating:暖房<br>Dehumidification:除湿<br>AirCirculator:送風<br>Other:その他|
+|Extra|運転モード設定|modesetting|String|-|Automatic:自動<br>Cooling:冷房<br>Heating:暖房<br>Dehumidification:除湿<br>AirCirculator:送風<br>Other:その他|
 
 ## <a name="airconditioner_set_operation_mode_setting">AirConditioner Set Operation Mode Setting API
 
@@ -197,8 +198,8 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|airconditioner|
-|Extra|取得対象属性|attribute|String|-|operationmodesetting|
-|Extra|運転モード設定|operationmodesetting|String|-|Automatic:自動<br>Cooling:冷房<br>Heating:暖房<br>Dehumidification:除湿<br>AirCirculator:送風<br>Other:その他|
+|Extra|取得対象属性|attribute|String|-|modesetting|
+|Extra|運転モード設定|modesetting|String|-|Automatic:自動<br>Cooling:冷房<br>Heating:暖房<br>Dehumidification:除湿<br>AirCirculator:送風<br>Other:その他|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -251,7 +252,7 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|airconditioner|
-|Extra|取得対象属性|attribute|String|-|temperaturevalue|
+|Extra|取得対象属性|attribute|String|-|temperature|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -259,7 +260,7 @@
 |Action|操作内容|-|String|-|org.deviceconnect.action.RESPONSE|
 |Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
-|Extra|温度設定値|temperaturevalue|number|-|0〜50 (℃)|
+|Extra|温度設定値|temperature|number|-|0〜50 (℃)|
 
 ## <a name="airconditioner_set_temperature_value">AirConditioner Set Temperature Value API
 
@@ -278,8 +279,8 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|airconditioner|
-|Extra|取得対象属性|attribute|String|-|temperaturevalue|
-|Extra|温度設定値|temperaturevalue|number|-|0〜50 (℃)|
+|Extra|取得対象属性|attribute|String|-|temperature|
+|Extra|温度設定値|temperature|number|-|0〜50 (℃)|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -305,7 +306,7 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|airconditioner|
-|Extra|取得対象属性|attribute|String|-|airflowvalue|
+|Extra|取得対象属性|attribute|String|-|airflow|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -313,7 +314,7 @@
 |Action|操作内容|-|String|-|org.deviceconnect.action.RESPONSE|
 |Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
-|Extra|風量設定値|airflowvalue|number|-|0.0〜1.0|
+|Extra|風量設定値|airflow|number|-|0.0〜1.0|
 |Extra|風量自動モード設定|airflowauto|boolean|-|“true” : 自動モード有効<br>“false” : 自動モード無効|
 
 ## <a name="airconditioner_set_air_flow_value">AirConditioner Set Air Flow Value API
@@ -333,8 +334,8 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|airconditioner|
-|Extra|取得対象属性|attribute|String|-|airflowvalue|
-|Extra|風量設定値|airflowvalue|number|○(注1)|0.0〜1.0|
+|Extra|取得対象属性|attribute|String|-|airflow|
+|Extra|風量設定値|airflow|number|○(注1)|0.0〜1.0|
 |Extra|風量自動モード設定|airflowauto|boolean|○(注2)|“true” : 自動モード有効<br>“false” : 自動モード無効|
 ※(注1) 風量自動モード設定を"true"設定した時のみ省略可。<br>
 ※(注2) 省略時及びfalse設定時は、「風量設定値」が反映される。
@@ -353,7 +354,8 @@
 |AirConditioner Get ECHONET Lite  Property API|2.0.0|同期I/F|
 
 ### 概要
-スマートデバイスがサポートしているECHONET Lite 機器オブジェクトプロパティの設定内容を取得する。（必須プロパティのみ）
+スマートデバイスがサポートしているECHONET Lite 機器オブジェクトプロパティの設定内容を取得する（必須プロパティのみ）。<br>
+※enlproperty:ECHONET Lite Propertyのこと。
 
 ### リクエスト
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -444,7 +446,8 @@
 |AirConditioner Set ECHONET Lite Property API|2.0.0|同期I/F|
 
 ### 概要
-スマートデバイスがサポートしているECHONET Lite 機器オブジェクトプロパティに設定を行う。（必須プロパティのみ）
+スマートデバイスがサポートしているECHONET Lite 機器オブジェクトプロパティに設定を行う（必須プロパティのみ）。<br>
+※enlproperty:ECHONET Lite Propertyのこと。
 
 ### リクエスト
 |Intent|論理名|物理名|データ型|省略|設定値|
