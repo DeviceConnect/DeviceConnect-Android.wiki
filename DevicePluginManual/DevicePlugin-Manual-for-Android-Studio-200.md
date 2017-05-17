@@ -1,5 +1,5 @@
 ## <a name="section1">1. はじめに</a>
-本ドキュメントでは、DeviceConnect Codegenを使用した<font color="#ff0000"><b>Device Connectプラグイン</b></font>の開発方法について説明します。
+本ドキュメントでは、DeviceConnect Codegenを使用した<font color="#ff0000"><b>DeviceConnectプラグイン</b></font>の開発方法について説明します。
 
 DeviceConnect Codegenは、Swaggerの定義ファイルを元にプラグインのスケルトンコードなどを出力するツールになります。<br>
 詳しくは、[こちら](https://github.com/DeviceConnect/DeviceConnect-Experiments/tree/master/DeviceConnectCodegen)をご参照ください。
@@ -16,6 +16,23 @@ DeviceConnect Codegenは、Swaggerの定義ファイルを元にプラグイン�
 <div>
     <img src="DevicePluginManual/DevicePluginManual200/architecture.png" border="0" width="400" alt="プラグインの内部構造" />
 </div>
+
+### <a name="section1_2">1.2. DeviceConnectプラグインSDK</a>
+
+DeviceConnect Codegenによって生成されるプラグイン（のスケルトンコード）は、<b>DeviceConnectプラグインSDK</b>に依存します。DeviceConnectプラグインSDKのインポート設定は、下記のように build.gradle ファイル上に自動生成されます。
+
+```
+repositories {
+    maven { url 'https://raw.githubusercontent.com/DeviceConnect/DeviceConnect-Android/master/dConnectSDK/dConnectSDKForAndroid/repository/' }
+    maven { url 'https://raw.githubusercontent.com/DeviceConnect/DeviceConnect-Android/master/dConnectDevicePlugin/dConnectDevicePluginSDK/repository/' }
+}
+
+dependencies {
+    compile 'org.deviceconnect:dconnect-device-plugin-sdk:2.x.x
+}
+```
+
+DeviceConnectプラグインSDKのバージョンをアップデートしたい場合は、上記の `2.x.x` の部分を手動で変更し、Gradle Syncを実行してください。
 
 ## <a name="section2">2. 準備</a>
 ここでは、プラグインを開発するために必要な準備を説明します。
@@ -40,12 +57,11 @@ DeviceConnect Codegenを使用して、プラグインのスケルトンコー�
 ここでは、DeviceConnect Codegenの簡単な使い方を説明します。
 
 ### <a name="section3_1">3.1. サポートするAPIの決定</a>
-sample-profile-specsに使用したいAPIを定義したJSONファイルを配置します。<br>
-配置するJSONファイルは、[Swagger2.0](http://swagger.io/specification/)でAPIを定義したファイルになります。<br>
+sample-profile-specsフォルダに、プラグインで使用したいAPIを定義したJSONファイルを配置します。配置するJSONファイルは、[Swagger2.0](http://swagger.io/specification/)でAPIを定義したファイルになります。<br>
 
-標準で仕様を策定しているJSONファイルは、standard-profile-specsに格納してありますので、こちらからコピーして使用してください。
+標準で仕様を策定しているJSONファイルは、standard-profile-specsフォルダに格納してありますので、こちらからコピーして使用してください。
 
-JSONファイルを配置するディレクトリはsample-profile-specsから変更することもできます。<br>
+JSONファイルを配置するディレクトリはsample-profile-specsフォルダから変更することもできます。<br>
 この後にDeviceConnect Codegenで詳しく説明します。
 
 ### <a name="section3_2">3.2. DeviceConnect Codegenの設定</a>
@@ -1426,3 +1442,12 @@ public class MyCanvasActivity extends Activity {
 ##### Canvasの実行
 MyServiceからCanvasを選択し、POST /gotapi/canvas/drawImage を実行します。<br>
 dataで選択したリソース画像が画面に表示されれば成功になります。
+
+## <a name="section11">11. プラグインSDKのアップデート</a>
+プラグインSDKをアップデートする場合は、plugin/buidle.gradle に記載されている下記のバージョン名を変更してください。
+
+```
+dependencies {
+    compile 'org.deviceconnect:dconnect-device-plugin-sdk:<使用するSDKのバージョン名>
+}
+```
