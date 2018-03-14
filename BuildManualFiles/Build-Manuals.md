@@ -4,7 +4,6 @@
 
  * [[DeviceConnectManager|DeviceConnectManager-Build]]
  * [[AllJoyn|AllJoyn-Build]]
- * [[AWSIoT|AWSIoT-Build]]
  * [[ChromeCast|ChromeCast-Build]]
  * [[F-PLUG|F-PLUG-Build]]
  * [[FaBo|FaBo-Build]]
@@ -20,7 +19,7 @@
  * [[Kadecot|Kadecot-Build]]
  * [[Linking|Linking-Build]]
  * [[Pebble|Pebble-Build]]
- * [[SlackBot|SlackBot-Build]]
+ * [[RuleEngine|RuleEngine-Build]]
  * [[SmartMeter|SmartMeter-Build]]
  * [[SonyCamera|SonyCamera-Build]]
  * [[SonySW|SonySW-Build]]
