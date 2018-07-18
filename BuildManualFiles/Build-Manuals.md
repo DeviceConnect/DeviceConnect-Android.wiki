@@ -10,7 +10,6 @@
  * [[HeartRateDevice|HeartRateDevice-Build]]
  * [[Hitoe|Hitoe-Build]]
  * [[HOGP|HOGP-Build]]
- * [[Host|Host-Build]]
  * [[Hue|Hue-Build]]
  * [[HVCDevice|HVCDevice-Build]]
  * [[HVCC2WDevice|HVCC2WDevice-Build]]
@@ -25,4 +24,3 @@
  * [[AndroidWear|AndroidWear-Build]]
  * [[Theta|Theta-Build]]
  * [[UVC|UVC-Build]]
- * [[WebRTC|WebRTC-Build]]
